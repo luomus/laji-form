@@ -379,12 +379,13 @@ export function MediaArrayField<LFC extends Constructor<React.Component<FieldPro
 			const {Previous, Next} = this.props.formContext.translations;
 
 			const isOpen = modalIdx === metadataModalOpen && modalMetadata && metadataForm.schema;
+			const { creator } = this.props.formContext.uiSchemaContext;
 
 			const uiSchema = isOpen ? {
 				...metadataForm.uiSchema,
 				"ui:shortcuts": {...(metadataForm.uiSchema["ui:shorcuts"] || {}), ...this.props.formContext.services.keyHandler.shortcuts},
-				"ui:disabled": this.props.disabled,
-				"ui:readonly": this.props.readonly,
+				"ui:disabled": this.props.disabled || !creator,
+				"ui:readonly": this.props.readonly || !creator,
 			} : undefined;
 
 			const {metadataModal = true} = getUiOptions(this.props.uiSchema);

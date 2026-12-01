@@ -9,7 +9,7 @@ const options = {};
 const schema = { type: "array", items: { type: "string" }};
 
 export default function EnumRangeArrayField(props: FieldProps<JSONSchemaArray<JSONSchemaString>>): JSX.Element | null {
-	const { onChange: propsOnChange } = props;
+	const { onChange: propsOnChange, disabled, readonly } = props;
 	const { range } = getUiOptions(props.uiSchema);
 	const onChange = useCallback((value) => {
 		propsOnChange(value);
@@ -29,9 +29,13 @@ export default function EnumRangeArrayField(props: FieldProps<JSONSchemaArray<JS
 			schema={schema}
 			onChange={onChange}
 			value={props.formData}
-			options={options} />
+			options={options}
+			disabled={disabled}
+			readonly={readonly}
+		/>
 	</>;
 }
+
 EnumRangeArrayField.propTypes = {
 	uiSchema: PropTypes.shape({
 		"ui:options": PropTypes.shape({
