@@ -221,10 +221,12 @@ export default class MapField extends React.Component {
 							onOptionsChanged={this.onOptionsChanged} />
 						{this.map && this.map.container && createPortal(this.renderBlocker(), this.map.container)}
 					</div>
-					<Button className="laji-form-map-field-edit-locality relaxed" onClick={this.showMobileEditorMap}>
-						<Glyphicon glyph="pencil"/>
-						<span className="laji-form-ml-5">{this.props.formContext.translations.ChooseLocation}</span>
-					</Button>
+					{_mobileEditor && <>
+						<Button className="laji-form-map-field-edit-locality relaxed" onClick={this.showMobileEditorMap}>
+							<Glyphicon glyph="pencil"/>
+							<span className="laji-form-ml-5">{this.props.formContext.translations.ChooseLocation}</span>
+						</Button>
+					</>}
 				</Affix>
 				{this.state.mapRendered && mobileEditor && mobileEditor.visible &&
 						<MobileEditorMap {...mobileEditorOptions}
