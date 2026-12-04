@@ -5,7 +5,7 @@ import getContext from "../../Context";
 import DropZone from "react-dropzone";
 import { DeleteButton, Button } from "../components";
 import LajiForm from "../LajiForm";
-import { getUiOptions, isObject, updateSafelyWithJSONPointer, parseJSONPointer, JSONPointerToId, updateFormDataWithJSONPointer, idSchemaIdToJSONPointer, getReactComponentName, isDefaultData, parseSchemaFromFormDataPointer, classNames, isNullOrUndefined } from "../../utils";
+import { getUiOptions, isObject, updateSafelyWithJSONPointer, parseJSONPointer, JSONPointerToId, updateFormDataWithJSONPointer, idSchemaIdToJSONPointer, getReactComponentName, isDefaultData, parseSchemaFromFormDataPointer, classNames, isNullOrUndefined, keyboardClick } from "../../utils";
 import Spinner from "react-spinner";
 import exif from "exifreader";
 import { validateLatLng, wgs84Validator } from "@luomus/laji-map/lib/utils";
@@ -298,7 +298,7 @@ export function MediaArrayField<LFC extends Constructor<React.Component<FieldPro
 			);
 		}
 
-		onKeyDown = this.props.formContext.utils.keyboardClick(() => {
+		onKeyDown = keyboardClick(() => {
 			const input = this.addMediaContainerRef.current?.querySelector("input");
 			this.useAddModal() ? this.defaultOnClick() : input?.click();
 		});

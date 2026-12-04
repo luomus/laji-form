@@ -91,6 +91,7 @@ export default class MultiArrayField extends React.Component {
 				nonGrouped.push([item, idx]);
 			}
 		});
+		console.log(props.idSchema.$id, props.formData, groupedItems, nonGrouped);
 
 		nonGrouped.forEach(([item, idx]) => {
 			const context = getContext(`${persistenceKey}_MULTI`);

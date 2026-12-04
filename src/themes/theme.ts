@@ -37,7 +37,6 @@ export interface ProgressBarProps extends JSX.IntrinsicAttributes {
 	now?: number;
 }
 
-// React.ButtonHTMLAttributes<HTMLButtonElement>
 export interface ButtonProps extends JSX.IntrinsicAttributes, HasMaybeChildren, HasMaybeClassName, HasMaybeRef, HasMaybeStyle {
 	variant?: ButtonVariant;
 	active?: boolean;

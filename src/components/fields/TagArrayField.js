@@ -1,7 +1,7 @@
 import * as React from "react";
 import { findDOMNode } from "react-dom";
 import * as PropTypes from "prop-types";
-import { isEmptyString, getUiOptions, triggerParentComponent } from "../../utils";
+import { isEmptyString, getUiOptions, triggerParentComponent, keyboardClick } from "../../utils";
 import memoize from "memoizee";
 
 export default class TagArrayField extends React.Component {
@@ -174,7 +174,7 @@ export class TagInputComponent extends React.Component {
 						{tagElems.map((item, idx) =>
 							<li key={idx} className="rw-multiselect-tag" onClick={this.onTagClick(idx)}>
 								{item}
-								{showDeleteButton ? <span className="rw-tag-btn" onClick={this.onRemove(idx)} tabIndex={0} onKeyDown={this.props.formContext.utils.keyboardClick(this.onRemove(idx))}>×</span> : ""}
+								{showDeleteButton ? <span className="rw-tag-btn" onClick={this.onRemove(idx)} tabIndex={0} onKeyDown={keyboardClick(this.onRemove(idx))}>×</span> : ""}
 							</li>
 						)}
 					</ul>

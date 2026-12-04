@@ -268,7 +268,6 @@ export interface ReactUtilsType {
 	filterItemIdsDeeply: (item: any, idSchemaId: string) => any;
 	formDataIsEmpty: (props: FieldProps) => boolean;
 	formDataEquals: (f1: any, f2: any, id: string) => boolean;
-	keyboardClick: (fn: (e: KeyboardEvent | React.KeyboardEvent) => void) => (e: (KeyboardEvent | React.KeyboardEvent)) => void;
 	getNextInput: (inputElem: HTMLElement, reverseDirection: boolean) => HTMLElement | undefined;
 	focusNextInput: (reverseDirection: boolean) => void;
 	getNextInputInInputs: (inputElem: HTMLElement | undefined, reverseDirection: boolean, fields: HTMLElement[]) => HTMLElement | undefined
@@ -284,7 +283,6 @@ export const ReactUtils = (context: FormContext): ReactUtilsType => ({
 	filterItemIdsDeeply: _filterItemIdsDeeply(context),
 	formDataIsEmpty: _formDataIsEmpty(context),
 	formDataEquals: _formDataEquals(context),
-	keyboardClick: _keyboardClick(context),
 	getNextInput: getNextInput(context),
 	focusNextInput: focusNextInput(context),
 	getNextInputInInputs: getNextInputInInputs(context)
@@ -479,23 +477,15 @@ export const formDataEquals = (f1: any, f2: any, context: FormContext, id: strin
 	return _formDataEquals(context)(f1, f2, id);
 };
 
-const _keyboardClick = ({contextId}: Pick<FormContext, "contextId">) => (fn: (e: KeyboardEvent | React.KeyboardEvent) => void, keys = [" ", "Enter"]) => {
+export const keyboardClick = (fn: (e: KeyboardEvent | React.KeyboardEvent) => void) => {
 	return (e: KeyboardEvent | React.KeyboardEvent) => {
-		if ((e.target as HTMLElement)?.matches?.(tabbableSelectorsQuery)) {
-			const {shortcuts} = getContext(contextId) as any;
-			keys = keys.filter(k => !shortcuts?.[k]);
-		}
-		if (e.altKey || e.ctrlKey || keys.every(k => e.key !== k)) {
+		if (e.altKey || e.ctrlKey || [" ", "Enter"].every(k => e.key !== k)) {
 			return;
 		}
 		e.preventDefault();
 		e.stopPropagation();
 		fn(e);
 	};
-};
-
-export const keyboardClick = (fn: (e: KeyboardEvent | React.KeyboardEvent) => void, context: FormContext) => {
-	return _keyboardClick(context)(fn);
 };
 
 export function getNestedTailUiSchema(uiSchema: UiSchema) {
@@ -1233,11 +1223,11 @@ export function translate(translations: ByLang, key: string, params?: {[key: str
  * @param value the default value of the setter
  * @returns [stateValue, setTrue, setFalse]
  */
-export function useBooleanSetter(value: boolean): [boolean, () => void, () => void] {
-	const [open, setOpen] = React.useState(value);
-	const setTrue = React.useCallback(() => setOpen(true), []);
-	const setFalse = React.useCallback(() => setOpen(false), []);
-	return [open, setTrue, setFalse];
+export function useBooleanSetter(defaultValue: boolean): [boolean, () => void, () => void] {
+	const [value, setValue] = React.useState(defaultValue);
+	const setTrue = React.useCallback(() => setValue(true), []);
+	const setFalse = React.useCallback(() => setValue(false), []);
+	return [value, setTrue, setFalse];
 }
 
 export function usePrevious<T>(value: T): T | undefined {
@@ -1287,3 +1277,28 @@ export const omit = <T extends object, K extends keyof T>(
 	obj: T,
 	...keys: K[]
 ) => omitForKeys<T, K>(...keys)(obj);
+
+export const isNarrowWindow = window.matchMedia("(max-width: 768px)").matches;
+import { useEffect, useState } from "react";
+
+export function useIsNarrow(breakpoint = 768) {
+	const [isNarrow, setIsNarrow] = useState(
+		() => window.matchMedia(`(max-width: ${breakpoint}px)`).matches
+	);
+
+	useEffect(() => {
+		const mediaQuery = window.matchMedia(`(max-width: ${breakpoint}px)`);
+
+		const handler = (e: MediaQueryListEvent) => {
+			setIsNarrow(e.matches);
+		};
+
+		mediaQuery.addEventListener("change", handler);
+
+		return () => {
+			mediaQuery.removeEventListener("change", handler);
+		};
+	}, [breakpoint]);
+
+	return isNarrow;
+}

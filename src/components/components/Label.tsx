@@ -3,6 +3,7 @@ import { FieldProps } from "../../types";
 import { useContext } from "react";
 import ReactContext from "../../ReactContext";
 import { OverlayTrigger, Help } from "../components";
+import { useBooleanSetter, useIsNarrow } from "../../utils";
 
 type Props = {
 	label: string;
@@ -16,7 +17,7 @@ type Props = {
 export function Label({label, children, id, required, registry = {}, uiSchema = {}}: Props) {
 	const {"ui:help": help, "ui:helpHoverable": helpHoverable, "ui:helpPlacement": helpPlacement, labelComponent} = uiSchema;
 	const showHelp = label && help;
-	const {Tooltip} = useContext(ReactContext).theme;
+	const {Tooltip, Modal} = useContext(ReactContext).theme;
 
 	const tooltipElem = (
 		<Tooltip id={id + "-tooltip"}>{help ? (
@@ -34,19 +35,20 @@ export function Label({label, children, id, required, registry = {}, uiSchema = 
 		: "";
 
 
-	const [focused, setFocused] = React.useState(false);
-
-	const onHelpFocus = React.useCallback(() => {
-		setFocused(true);
-	}, []);
-
-	const onHelpBlur = React.useCallback(() => {
-		setFocused(false);
-	}, []);
+	const [focused, onHelpFocus, onHelpBlur] = useBooleanSetter(false);
 
 	const onHelpClick = React.useCallback((e) => {
 		e.preventDefault();
 	}, []);
+
+	const [modalShown, showModal, hideModal] = useBooleanSetter(false);
+	const isNarrowWindow = useIsNarrow();
+
+	React.useEffect(() => {
+		if (!isNarrowWindow) {
+			hideModal();
+		}
+	}, [isNarrowWindow, hideModal]);
 
 
 	const LabelComponent = labelComponent || "label";
@@ -55,13 +57,23 @@ export function Label({label, children, id, required, registry = {}, uiSchema = 
 		<LabelComponent htmlFor={id} aria-describedby={`${id}--help`}>
 			<div style={{ whiteSpace: "normal" }}>
 				<span dangerouslySetInnerHTML={{__html: label + requiredHtml}} />
-				{showHelp ? <Help focusable={true} onFocus={onHelpFocus} onBlur={onHelpBlur} onClick={onHelpClick} id={id} /> : null}
+				{showHelp
+					? isNarrowWindow
+						? <Help focusable={true} id={id} onClick={showModal} />
+						: <Help focusable={true} id={id} onClick={onHelpClick} onFocus={onHelpFocus} onBlur={onHelpBlur} />
+					: null}
 			</div>
+			{isNarrowWindow && modalShown && (
+				<Modal show={true} onHide={hideModal}>
+					<Modal.Header closeButton={true}><strong>{label}</strong></Modal.Header>
+					<Modal.Body>{<span dangerouslySetInnerHTML={{__html: help}} />}</Modal.Body>
+				</Modal>
+			)}
 			{children}
 		</LabelComponent>
 	);
 
-	return help ? <>
+	return help && !isNarrowWindow ? <>
 		<OverlayTrigger placement={helpPlacement || "right"} overlay={tooltipElem} hoverable={helpHoverable} formContext={registry.formContext} show={focused || undefined} style={{ display: "inline-block" }}>
 			{labelElem}
 		</OverlayTrigger>

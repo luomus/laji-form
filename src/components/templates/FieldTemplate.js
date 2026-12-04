@@ -107,7 +107,7 @@ export default class _FieldTemplate extends React.Component {
 		const {Label, errorsAsPopup} = this.props.formContext;
 		const component = (errorsComponent) => (
 			<div className={classNames(_classNames, warningClassName)} id={htmlId}>
-				{label && _displayLabel ? <Label label={label} uiSchema={uiSchema} id={id} required={required || uiSchema["ui:required"]} registry={this.props.registry} /> : null}
+				{label && _displayLabel ? <Label label={label} uiSchema={uiSchema} id={id} required={required || uiSchema["ui:required"]} registry={this.props.registry} uiSchemaContext={this.props.uiSchemaContext} /> : null}
 				{_displayLabel && description ? description : null}
 				<div>
 					{inlineHelp ? <div className="pull-left">{children}</div> : children}

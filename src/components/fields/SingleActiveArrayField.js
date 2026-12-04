@@ -25,7 +25,8 @@ import {
 	classNames,
 	getFormDataIndex,
 	asArray,
-	getLajiUri
+	getLajiUri,
+	keyboardClick
 } from "../../utils";
 import { orderProperties } from "@rjsf/utils";
 import { DeleteButton, Help, TooltipComponent, Button, Affix, OverlayTrigger } from "../components";
@@ -1298,7 +1299,7 @@ class AccordionHeader extends React.Component {
 		e.preventDefault();
 	};
 
-	onKeyDown = this.props.that.props.formContext.utils.keyboardClick(this.onHeaderClick);
+	onKeyDown = keyboardClick(this.onHeaderClick);
 
 	render() {
 		const {that, idx} = this.props;

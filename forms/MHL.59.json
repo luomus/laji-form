@@ -347,7 +347,8 @@
                         }
                       },
                       "required": [
-                        "taxonVerbatim"
+                        "taxonVerbatim",
+                        "taxonID"
                       ]
                     },
                     "title": ""
@@ -1023,7 +1024,6 @@
                                   "MX.61748",
                                   "MX.61752",
                                   "MX.61808",
-                                  "MX.61830",
                                   "MX.61813",
                                   "MX.61815",
                                   "MX.61826",
@@ -1032,10 +1032,11 @@
                                   "MX.61819",
                                   "MX.61824",
                                   "MX.61825",
-                                  "MX.61817",
                                   "MX.61823",
                                   "MX.61821",
                                   "MX.61822",
+                                  "MX.61830",
+                                  "MX.61817",
                                   "MX.61846",
                                   "MX.61844",
                                   "MX.61849",
@@ -1219,13 +1220,13 @@
                                   "MX.61553",
                                   "MX.61555",
                                   "MX.61556",
-                                  "MX.61558",
-                                  "MX.61557",
-                                  "MX.61563",
-                                  "MX.61562",
-                                  "MX.61560",
-                                  "MX.61559",
                                   "MX.61566",
+                                  "MX.61563",
+                                  "MX.61557",
+                                  "MX.61558",
+                                  "MX.61559",
+                                  "MX.61560",
+                                  "MX.61562",
                                   "MX.61571",
                                   "MX.61572",
                                   "MX.61574",
@@ -1743,7 +1744,6 @@
                                   "MX.62877",
                                   "MX.62880",
                                   "MX.62882",
-                                  "MX.62891",
                                   "MX.62885",
                                   "MX.62888",
                                   "MX.62894",
@@ -1757,6 +1757,7 @@
                                   "MX.62907",
                                   "MX.62909",
                                   "MX.62910",
+                                  "MX.62891",
                                   "MX.62935",
                                   "MX.62938",
                                   "MX.62943",
@@ -1764,14 +1765,14 @@
                                   "MX.62945",
                                   "MX.62944",
                                   "MX.62942",
-                                  "MX.289258",
                                   "MX.62941",
                                   "MX.62939",
                                   "MX.62937",
                                   "MX.62949",
                                   "MX.62948",
-                                  "MX.62951",
                                   "MX.62953",
+                                  "MX.62951",
+                                  "MX.289258",
                                   "MX.62922",
                                   "MX.62925",
                                   "MX.62917",
@@ -1827,8 +1828,8 @@
                                   "MX.63042",
                                   "MX.63043",
                                   "MX.63044",
-                                  "MX.63048",
                                   "MX.63046",
+                                  "MX.63048",
                                   "MX.63050",
                                   "MX.63051",
                                   "MX.63054",
@@ -1863,8 +1864,8 @@
                                   "MX.63122",
                                   "MX.63123",
                                   "MX.63124",
-                                  "MX.63063",
                                   "MX.63065",
+                                  "MX.63063",
                                   "MX.63080",
                                   "MX.63079",
                                   "MX.63067",
@@ -2049,23 +2050,28 @@
         },
         "geometry": {
           "geometry": {
-            "maximumSize": 10,
             "message": {
-              "missingGeometries": "Täytyy olla vähintään yksi kuvio.",
+              "missingGeometries": "Täytyy olla vähintään yksi kuvio",
               "invalidBoundingBoxHectares": "Liian iso alue. Maksimi on %{max} hehtaaria",
               "notGeometry": "Epäkelpo kuvio",
               "missingType": "Epäkelpo kuvio",
               "invalidRadius": "Epäkelpo kuvio",
               "invalidCoordinates": "Epäkelpo kuvio",
               "invalidGeometries": "Epäkelpo kuvio",
-              "noOverlap": "Epäkelpo kuvio"
+              "noOverlap": "Epäkelpo kuvio",
+              "polygonsWithHoles": "Polygonilla ei saa olla reikiä"
             },
-            "boundingBoxMaxHectares": 5000000
+            "boundingBoxMaxHectares": 1000000,
+            "polygonsWithHoles": true
           }
         }
       }
     },
     "gatherings": {
+      "length": {
+        "maximum": 200,
+        "message": "Liian monta paikkaa. Saa olla enintään 200"
+      },
       "items": {
         "properties": {
           "gatheringFact": {
@@ -2097,9 +2103,16 @@
       }
     }
   },
-  "warnings": {},
+  "warnings": {
+    "gatherings": {
+      "length": {
+        "maximum": 150,
+        "message": "Olet ilmoittanut yli 150 paikkaa. Paikkoja saa olla enintään 200"
+      }
+    }
+  },
   "attributes": {
     "id": "MHL.59"
   },
-  "$id": "45b7a8f4e359a6082b436785f14ccd2d"
+  "$id": "555157f6f7258d5af7b6a66a1768de5e"
 }

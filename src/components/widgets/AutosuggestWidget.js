@@ -2,7 +2,7 @@ import * as React from "react";
 import { findDOMNode } from "react-dom";
 import * as PropTypes from "prop-types";
 import Spinner from "react-spinner";
-import { isEmptyString, stringifyKeyCombo, dictionarify, triggerParentComponent, getUiOptions, classNames } from "../../utils";
+import { isEmptyString, stringifyKeyCombo, dictionarify, triggerParentComponent, getUiOptions, classNames, keyboardClick } from "../../utils";
 import { FetcherInput, TooltipComponent, OverlayTrigger, Button, GlyphButton } from "../components";
 import ReactContext from "../../ReactContext";
 import { InformalTaxonGroupChooser, getInformalGroups } from "./InformalTaxonGroupChooserWidget";
@@ -868,7 +868,7 @@ export class Autosuggest extends React.Component {
 		setTimeout(() => this.props.formContext.utils.focusById(this.props.id), 1); // Refocus input
 	};
 
-	onKeyDown = this.props.formContext.utils.keyboardClick(this.onToggle);
+	onKeyDown = keyboardClick(this.onToggle);
 
 	isSuggested = () => {
 		const {suggestion} = this.state;
@@ -1179,7 +1179,7 @@ class InformalTaxonGroupsAddon extends React.Component {
 	};
 
 
-	onKeyDown = this.props.formContext.utils.keyboardClick(this.toggle);
+	onKeyDown = keyboardClick(this.toggle);
 
 	renderGlyph = () => {
 		const {taxonGroupID} = this.props;
@@ -1207,7 +1207,7 @@ class InformalTaxonGroupsAddon extends React.Component {
 
 	render() {
 		if (!this.onKeyDown) { // Context not available before first render, so we initialize the key handler here.
-			this.onKeyDown = this.context.utils.keyboardClick(this.toggle);
+			this.onKeyDown = keyboardClick(this.toggle);
 		}
 		return (
 			<TooltipComponent tooltip={this.props.taxonGroupID && this.state.informalTaxonGroupsById ? this.state.informalTaxonGroupsById[this.props.taxonGroupID].name : this.props.formContext.translations.PickInformalTaxonGroup}>
